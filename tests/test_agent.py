@@ -36,7 +36,7 @@ class FakeAAFS:
     def forecast(self, unit_id, at, horizon):
         if not at.startswith('2026'):
             raise ValueError('the moment must be in [2025-11-28 00:00, 2026-09-07 03:00)')
-        return {'unit_id': unit_id, 'status': 'quiet', 'p_alert_starts': 0.645, 'p_baseline_hour_rate': 0.674}
+        return {'unit_id': unit_id, 'status': 'quiet', 'p_alert_starts': 0.645, 'p_baseline_same_raion_same_hour_of_day': 0.674}
 
 
 class FakeEmbed:
@@ -108,6 +108,8 @@ def test_chunking_splits_long_sections():
     md = '## A\n' + '\n\n'.join(['word ' * 100] * 10)
     rows = chunk_markdown(md, 'x.md', max_chars=1500)
     assert len(rows) > 1 and all(len(t) <= 1600 for _, _, t in rows) and rows[0][1] == 'A'
+    table = '## T\n' + '\n'.join(f'| row {i} | value |' for i in range(500))    # no blank lines at all
+    assert all(len(t) <= 1500 for _, _, t in chunk_markdown(table, 'x.md'))
 
 
 def test_translit_matches_aafs_names():

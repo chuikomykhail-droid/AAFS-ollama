@@ -92,8 +92,14 @@ class AAFS:
                'moment_kyiv': res.moment.tz_convert('Europe/Kyiv').strftime('%Y-%m-%d %H:%M'),
                'horizon_h': res.h, 'status': r['status']}
         if r['status'] == 'quiet':
-            out |= {'p_alert_starts': round(float(r['p']), 3), 'p_baseline_hour_rate': round(float(r['p_b1']), 3),
+            out |= {'p_alert_starts': round(float(r['p']), 3),
+                    'p_baseline_same_raion_same_hour_of_day': round(float(r['p_b1']), 3),
                     'rank_among_quiet_units': f"{int(quiet.index[quiet['unit_id'] == unit_id][0]) + 1} of {len(quiet)}"}
+        elif r['status'] == 'under_alert':
+            out['note'] = ('an alert was already on in this unit at this hour; AAFS forecasts only the start of a new '
+                           'alert in quiet units, so there is no probability here')
+        else:
+            out['note'] = 'no forecast at this hour (a short pause between alerts or a data gap)'
         if res.outcome_known:
             started = r['alert_started']
             out['what_happened'] = ('no alert started in the window' if started != started else

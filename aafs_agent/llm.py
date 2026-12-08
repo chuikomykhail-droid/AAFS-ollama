@@ -12,7 +12,7 @@ import httpx
 OLLAMA_URL = os.environ.get('OLLAMA_HOST_URL', 'http://127.0.0.1:11434')
 CHAT_MODEL = os.environ.get('AAFS_CHAT_MODEL', 'qwen3:4b-instruct-2507-q4_K_M')
 EMBED_MODEL = os.environ.get('AAFS_EMBED_MODEL', 'embeddinggemma:300m')
-NUM_CTX = int(os.environ.get('AAFS_NUM_CTX', '8192'))
+NUM_CTX = int(os.environ.get('AAFS_NUM_CTX', '6144'))   # 8192 pushed 16 of 37 layers off a 4 GB GPU
 
 
 @dataclass

@@ -34,10 +34,11 @@ def run(agent: Agent, q: str, verbose: bool) -> None:
     ans = agent.ask(q)
     if verbose:
         for s in ans.steps:
-            print(f'  -> {s.tool}({s.args})\n     {s.result[:300]}', file=sys.stderr)
+            print(f'  -> {s.tool}({s.args})  [{s.seconds:.1f} s]\n     {s.result[:300]}', file=sys.stderr)
     print(ans.text)
     speed = f', {ans.tokens / ans.gen_seconds:.0f} tok/s' if ans.gen_seconds else ''
-    print(f'  [{len(ans.steps)} tool calls, {time.perf_counter() - t:.1f} s{speed}]', file=sys.stderr)
+    tools = sum(s.seconds for s in ans.steps)
+    print(f'  [{len(ans.steps)} tool calls, {time.perf_counter() - t:.1f} s total, {tools:.1f} s in tools{speed}]', file=sys.stderr)
 
 
 def main() -> int:

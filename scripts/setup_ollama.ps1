@@ -19,6 +19,8 @@ if (-not (Test-Path $exe)) {
 }
 
 $env:OLLAMA_MODELS = Join-Path $Dir 'models'          # models on D:, not in %USERPROFILE%\.ollama
+$env:OLLAMA_FLASH_ATTENTION = '1'                      # needed for the 8-bit KV cache below
+$env:OLLAMA_KV_CACHE_TYPE = 'q8_0'                     # halves the context memory: more layers fit on a 4 GB GPU
 try { Invoke-RestMethod http://127.0.0.1:11434/api/version | Out-Null }
 catch {
     Start-Process -WindowStyle Minimized $exe 'serve'

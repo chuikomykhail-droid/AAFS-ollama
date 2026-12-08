@@ -72,7 +72,15 @@ def chunk_markdown(text: str, source: str, max_chars: int = 1500) -> list[tuple[
         if not body:
             return
         piece = ''
-        for para in re.split(r'\n\s*\n', body):
+        paras = []
+        for para in re.split(r'\n\s*\n', body):        # a long table or list has no blank lines: cut by lines
+            while len(para) > max_chars:
+                cut = para.rfind('\n', 0, max_chars)
+                cut = cut if cut > 0 else max_chars
+                paras.append(para[:cut])
+                para = para[cut:].lstrip('\n')
+            paras.append(para)
+        for para in paras:
             if piece and len(piece) + len(para) > max_chars:
                 out.append((source, heading, piece.strip()))
                 piece = ''
